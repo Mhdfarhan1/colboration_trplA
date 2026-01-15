@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRPL A Pagi - Official Website</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
+                    colors: {
+                        primary: '#2563eb',
+                        secondary: '#3b82f6',
+                        dark: '#0f172a',
+                        light: '#f8fafc',
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ANIMASI BACKGROUND */
+        .animated-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -10;
+            overflow: hidden;
+            background: #f8fafc;
+        }
+        
+        /* NAVBAR CORE */
+        .nav-fixed {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 50;
+            width: 90%;
+            max-width: 1152px; /* Sama dengan max-w-6xl content */
+            border-radius: 9999px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* STATE NAVBAR */
+        .nav-transparent {
+            background: transparent;
+            padding: 1.2rem 1.5rem;
+        }
+        .nav-scrolled {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            padding: 0.8rem 1.5rem;
+            box-shadow: 0 10px 30px -5px rgba(37, 99, 235, 0.15);
+        }
+
+        /* HAMBURGER ANIMATION */
+        .hamburger {
+            cursor: pointer;
+            width: 24px;
+            height: 24px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .hamburger span {
+            display: block;
+            position: absolute;
+            height: 2px;
+            width: 100%;
+            background: #334155;
+            border-radius: 9px;
+            transition: .25s ease-in-out;
+        }
+        .hamburger span:nth-child(1) { top: 6px; }
+        .hamburger span:nth-child(2) { top: 11px; }
+        .hamburger span:nth-child(3) { top: 16px; }
+
+        /* Hamburger Active State (Jadi X) */
+        .hamburger.active span:nth-child(1) {
+            top: 11px;
+            transform: rotate(45deg);
+        }
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+            transform: translateX(-20px);
+        }
+        .hamburger.active span:nth-child(3) {
+            top: 11px;
+            transform: rotate(-45deg);
+        }
+
+        /* MOBILE MENU STYLE */
+        #mobile-menu {
+            transform-origin: top center;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .menu-hidden {
+            opacity: 0;
+            transform: scale(0.95) translateY(-20px);
+            pointer-events: none;
+            visibility: hidden;
+        }
+        .menu-visible {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            pointer-events: auto;
+            visibility: visible;
+        }
+
+        /* HERO IMAGE ZOOM */
+        .hero-container {
+            border-radius: 1.5rem;
+            overflow: hidden;
+            box-shadow: 0 20px 50px -10px rgba(37, 99, 235, 0.2);
+        }
+        @media (min-width: 768px) { .hero-container { border-radius: 2.5rem; } }
+        .hero-img { transition: transform 2s ease; }
+        .hero-container:hover .hero-img { transform: scale(1.05); }
+    </style>
+</head>
+<body class="text-dark antialiased selection:bg-primary selection:text-white relative overflow-x-hidden">
+
+    <div class="animated-bg">
+        <div class="absolute top-0 -left-10 w-64 h-64 md:w-96 md:h-96 bg-blue-200 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob"></div>
+        <div class="absolute top-0 -right-10 w-64 h-64 md:w-96 md:h-96 bg-cyan-200 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob animation-delay-2000"></div>
+    </div>
+
+    <nav id="navbar" class="nav-fixed nav-transparent">
+        <div class="flex items-center justify-between relative">
+            <div class="flex items-center gap-2">
+                <div class="w-9 h-9 md:w-10 md:h-10 rounded-xl bg-gradient-to-br from-primary to-cyan-400 flex items-center justify-center text-white font-bold text-lg shadow-lg">TR</div>
+                <div class="leading-none">
+                    <h1 class="text-lg md:text-xl font-bold tracking-tight text-slate-800">TRPL <span class="text-primary">A</span></h1>
+                    <p class="text-[9px] md:text-[10px] text-slate-500 font-bold tracking-widest uppercase">Class of 25</p>
+                </div>
+            </div>
+
+            <ul class="hidden md:flex items-center gap-8 text-sm font-bold text-slate-600">
+                <li><a href="#" class="hover:text-primary transition">Home</a></li>
+                <li><a href="#" class="hover:text-primary transition">Members</a></li>
+                <li><a href="#" class="hover:text-primary transition">Projects</a></li>
+                <li><a href="#" class="hover:text-primary transition">Schedule</a></li>
+            </ul>
+
+            <a href="#" class="hidden md:flex items-center gap-2 bg-slate-900 text-white px-6 py-2.5 rounded-full text-xs font-bold hover:bg-primary transition shadow-xl shadow-blue-500/20">
+                Portal <span class="text-xs">→</span>
+            </a>
+
+            <div class="md:hidden">
+                <div id="hamburger-btn" class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="absolute top-full left-0 w-full mt-4 bg-white/90 backdrop-blur-xl border border-white/50 rounded-3xl p-6 shadow-2xl menu-hidden md:hidden flex flex-col gap-4 text-center">
+            <a href="#" class="text-slate-600 font-bold hover:text-primary py-2 border-b border-slate-100">Home</a>
+            <a href="#" class="text-slate-600 font-bold hover:text-primary py-2 border-b border-slate-100">Members</a>
+            <a href="#" class="text-slate-600 font-bold hover:text-primary py-2 border-b border-slate-100">Projects</a>
+            <a href="#" class="text-slate-600 font-bold hover:text-primary py-2">Schedule</a>
+            <a href="#" class="bg-primary text-white py-3 rounded-xl font-bold shadow-lg shadow-blue-500/30 mt-2">Login Portal</a>
+        </div>
+    </nav>
+
+    <section class="pt-28 md:pt-36 pb-20 px-6 md:px-8 max-w-6xl mx-auto min-h-screen flex flex-col justify-start">
+        
+        <div class="hero-container relative w-full h-[500px] md:h-[650px] bg-white p-2 border border-white/60 mb-12 md:mb-20">
+            <div class="relative w-full h-full rounded-[1.2rem] md:rounded-[2.2rem] overflow-hidden group">
+                <img src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?q=80&w=2070&auto=format&fit=crop" 
+                     alt="Foto Kelas TRPL A" 
+                     class="hero-img w-full h-full object-cover">
+                
+                <div class="absolute inset-0 bg-gradient-to-t from-blue-950/90 via-blue-900/40 to-transparent mix-blend-multiply"></div>
+
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-4 z-10">
+                    <div class="inline-block px-4 py-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/30 mb-4 md:mb-6 animate-bounce">
+                        <span class="text-[10px] md:text-xs font-bold text-white tracking-widest uppercase">✨ Welcome to our Official Site</span>
+                    </div>
+
+                    <h3 class="text-xl md:text-3xl font-bold text-white mb-2 drop-shadow-sm">We represent</h3>
+                    <h1 class="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-extrabold text-white mb-6 tracking-tight drop-shadow-2xl">
+                        TRPL <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-blue-400">A 25</span>
+                    </h1>
+                    
+                    <div class="flex flex-col sm:flex-row gap-3 w-full sm:w-auto px-8 sm:px-0">
+                        <a href="#" class="px-8 py-3 bg-white text-primary text-sm md:text-base font-bold rounded-full hover:bg-blue-50 transition shadow-lg flex items-center justify-center gap-2">
+                            Explore Class
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+            <div class="bg-white/60 backdrop-blur-sm rounded-3xl border border-white/60 p-6 md:p-8 hover:shadow-lg transition duration-300">
+                <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mb-4 text-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                </div>
+                <h2 class="text-xl md:text-2xl font-bold text-slate-800 mb-3">About Us</h2>
+                <p class="text-sm md:text-base text-slate-600 leading-relaxed">
+                    Kami adalah sekumpulan mahasiswa yang bersemangat dalam rekayasa perangkat lunak. Selalu berinovasi dan belajar hal baru setiap harinya.
+                </p>
+            </div>
+
+            <div class="bg-white/60 backdrop-blur-sm rounded-3xl border border-white/60 p-6 md:p-8 hover:shadow-lg transition duration-300">
+                <div class="w-10 h-10 bg-cyan-100 rounded-full flex items-center justify-center mb-4 text-cyan-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
+                </div>
+                <h2 class="text-xl md:text-2xl font-bold text-slate-800 mb-3">Vision</h2>
+                <p class="text-sm md:text-base text-slate-600 leading-relaxed">
+                    Menjadi kelas unggulan yang menghasilkan developer profesional, siap kerja, dan memiliki solidaritas tinggi.
+                </p>
+            </div>
+
+             <div class="min-h-[200px] md:min-h-[300px] bg-blue-100/30 border border-blue-200/50 rounded-3xl col-span-1 md:col-span-2 flex items-center justify-center group cursor-pointer hover:bg-blue-100/50 transition">
+                <span class="text-slate-400 font-bold group-hover:text-primary transition">More Content Coming Soon...</span>
+            </div>
+        </div>
+
+    </section>
+
+    <script>
+        const navbar = document.getElementById('navbar');
+        const hamburgerBtn = document.getElementById('hamburger-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        // Logic Navbar Scroll
+        function updateNavbar() {
+            if (window.scrollY > 20) { 
+                navbar.classList.remove('nav-transparent');
+                navbar.classList.add('nav-scrolled');
+            } else { 
+                // Hanya balik transparan jika menu mobile TIDAK sedang terbuka
+                if (!mobileMenu.classList.contains('menu-visible')) {
+                    navbar.classList.add('nav-transparent');
+                    navbar.classList.remove('nav-scrolled');
+                }
+            }
+        }
+
+        window.addEventListener('scroll', updateNavbar);
+
+        // Logic Mobile Menu Toggle (Hamburger)
+        hamburgerBtn.addEventListener('click', () => {
+            // 1. Toggle icon X
+            hamburgerBtn.classList.toggle('active');
+            
+            // 2. Toggle Menu Visibility
+            if (mobileMenu.classList.contains('menu-hidden')) {
+                mobileMenu.classList.remove('menu-hidden');
+                mobileMenu.classList.add('menu-visible');
+                
+                // Saat menu buka, navbar wajib solid
+                navbar.classList.remove('nav-transparent');
+                navbar.classList.add('nav-scrolled');
+            } else {
+                mobileMenu.classList.remove('menu-visible');
+                mobileMenu.classList.add('menu-hidden');
+                
+                // Cek scroll position saat tutup menu
+                updateNavbar();
+            }
+        });
+    </script>
+
+</body>
+</html>
